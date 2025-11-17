@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="modal hide" id="taskModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Create New Task</h2>
+        <i class="fa fa-times closebtn"></i>
+      </div>
+      <div class="modal-body">
+        <label>Description</label>
+        <textarea id="taskDesc"></textarea>
+
+        <label>Priority</label>
+        <select id="taskPriority">
+          <option value="Critical">Critical</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+
+        <label>Tag</label>
+        <input type="text" id="taskTag" placeholder="e.g. UI, Backend">
+      </div>
+      <div class="modal-footer">
+        <button id="submitTask">Submit</button>
+        <button id="cancelTask">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <h1>Kanban Board</h1>
+  </header>
+  <main>
+    <div id="board"></div>
+    <div class="add-column">
+      <input type="text" id="newListInput" placeholder="New List Name">
+      <button id="addListBtn">Add List</button>
+    </div>
+  </main>
+</body>
+</html>
